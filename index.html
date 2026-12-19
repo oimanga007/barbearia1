@@ -1,0 +1,342 @@
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Agende seu horário na barbearia de forma simples e rápida com o BarberFlow."
+    />
+
+    <meta name="theme-color" content="#090b0a" />
+
+    <title>BarberFlow | Agendamento Online</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- GOOGLE IDENTITY SERVICES -->
+    <script
+      src="https://accounts.google.com/gsi/client"
+      async
+      defer
+    ></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <main class="container">
+
+      <!-- CABEÇALHO -->
+      <header class="header">
+        <a href="#" class="logo">
+          Barber<span>Flow</span>
+        </a>
+
+        <span class="header-label">
+          AGENDAMENTO ONLINE
+        </span>
+      </header>
+
+      <!-- CARD PRINCIPAL -->
+      <section class="booking-card">
+
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">BARBEARIA</span>
+
+            <h1>Agende seu horário</h1>
+
+            <p>
+              Escolha seu serviço e encontre o melhor horário.
+            </p>
+          </div>
+
+          <div class="calendar-icon">✂</div>
+        </div>
+
+        <!-- CONTA -->
+        <div class="account-box" id="accountBox">
+
+          <div class="account-info">
+            <div class="account-icon">👤</div>
+
+            <div>
+              <strong id="accountTitle">
+                Entre ou crie sua conta
+              </strong>
+
+              <p id="accountDescription">
+                Para continuar, conecte sua conta.
+              </p>
+            </div>
+          </div>
+
+          <button
+            class="account-button"
+            id="openLogin"
+            type="button"
+          >
+            Entrar ou criar conta
+            <span>→</span>
+          </button>
+
+        </div>
+
+        <!-- FORMULÁRIO -->
+        <form id="bookingForm">
+
+          <!-- DADOS PESSOAIS -->
+          <div class="form-heading">
+            <h2>Seus dados</h2>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="input-group">
+              <label for="name">Nome completo</label>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Digite seu nome"
+                autocomplete="name"
+                disabled
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="phone">Telefone / WhatsApp</label>
+
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="(11) 99999-9999"
+                autocomplete="tel"
+                disabled
+                required
+              />
+            </div>
+
+          </div>
+
+          <!-- SERVIÇO -->
+          <div class="form-heading second-heading">
+            <h2>Escolha seu serviço</h2>
+          </div>
+
+          <div class="input-group">
+            <label for="service">Tipo de serviço</label>
+
+            <select
+              id="service"
+              name="service"
+              disabled
+              required
+            >
+              <option value="">Selecione um serviço</option>
+
+              <option value="Corte tradicional">
+                Corte tradicional
+              </option>
+
+              <option value="Degradê">
+                Degradê
+              </option>
+
+              <option value="Barba">
+                Barba
+              </option>
+
+              <option value="Corte e barba">
+                Corte e barba
+              </option>
+
+              <option value="Corte infantil">
+                Corte infantil
+              </option>
+            </select>
+          </div>
+
+          <!-- DATA -->
+          <div class="form-heading second-heading">
+            <h2>Quando deseja agendar?</h2>
+          </div>
+
+          <div class="schedule-options">
+
+            <button
+              type="button"
+              id="todayButton"
+              disabled
+            >
+              <span class="option-icon">☀</span>
+              Agendar para hoje
+            </button>
+
+            <button
+              type="button"
+              id="otherDayButton"
+              disabled
+            >
+              <span class="option-icon">▦</span>
+              Agendar para outro dia
+            </button>
+
+          </div>
+
+          <!-- HORÁRIOS DE HOJE -->
+          <div
+            class="schedule-content"
+            id="todaySchedule"
+            hidden
+          >
+            <div class="input-group">
+
+              <label for="timeToday">
+                Escolha um horário
+              </label>
+
+              <select id="timeToday" disabled>
+                <option value="">Selecione um horário</option>
+
+                <option value="09:00">09:00</option>
+                <option value="10:00">10:00</option>
+                <option value="11:00">11:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+                <option value="17:00">17:00</option>
+              </select>
+
+            </div>
+          </div>
+
+          <!-- OUTRO DIA -->
+          <div
+            class="schedule-content"
+            id="otherDaySchedule"
+            hidden
+          >
+            <div class="form-grid">
+
+              <div class="input-group">
+                <label for="dateOther">
+                  Escolha a data
+                </label>
+
+                <input
+                  type="date"
+                  id="dateOther"
+                  disabled
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="timeOther">
+                  Escolha um horário
+                </label>
+
+                <select id="timeOther" disabled>
+                  <option value="">Selecione um horário</option>
+
+                  <option value="09:00">09:00</option>
+                  <option value="10:00">10:00</option>
+                  <option value="11:00">11:00</option>
+                  <option value="13:00">13:00</option>
+                  <option value="14:00">14:00</option>
+                  <option value="15:00">15:00</option>
+                  <option value="16:00">16:00</option>
+                  <option value="17:00">17:00</option>
+                </select>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- CONFIRMAR AGENDAMENTO -->
+          <button
+            type="submit"
+            class="submit-button"
+            id="submitButton"
+            disabled
+          >
+            Confirmar agendamento
+            <span>→</span>
+          </button>
+
+          <p class="form-footer">
+            Seus dados serão utilizados para organizar seu agendamento.
+          </p>
+
+        </form>
+
+      </section>
+
+      <!-- RODAPÉ -->
+      <footer>
+        <p>
+          BarberFlow © 2026 — Agendamento simplificado.
+        </p>
+      </footer>
+
+    </main>
+
+    <!-- MODAL DE LOGIN -->
+    <div
+      class="modal-overlay"
+      id="loginModal"
+      hidden
+    >
+
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="loginTitle"
+      >
+
+        <!-- FECHAR -->
+        <button
+          class="close-modal"
+          id="closeModal"
+          type="button"
+          aria-label="Fechar janela"
+        >
+          ×
+        </button>
+
+        <!-- LOGO -->
+        <div class="modal-logo">
+          B<span>F</span>
+        </div>
+
+        <!-- TÍTULO -->
+        <h2 id="loginTitle">
+          Entre ou crie sua conta
+        </h2>
+
+        <p>
+          Conecte sua conta para liberar o formulário de agendamento.
+        </p>
+
+        <!-- BOTÃO GOOGLE -->
+        <div
+          class="google-button"
+          id="googleButton"
+        ></div>
+
+      </div>
+
+    </div>
+
+  </body>
+</html>

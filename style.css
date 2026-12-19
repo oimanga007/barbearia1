@@ -1,0 +1,711 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #090b0a;
+    --card: #111512;
+    --input: #171d19;
+    --green: #00e887;
+    --green-dark: #00bd70;
+    --text: #f3f7f4;
+    --muted: #89958d;
+    --border: #26312a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 50% 0%, #123322 0%, transparent 40%),
+        var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    padding: 35px 20px;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* CABEÇALHO */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.header-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* CARTÃO PRINCIPAL */
+
+.booking-card {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 25px 80px #0005;
+}
+
+/* TÍTULO */
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.card-heading h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    margin-top: 8px;
+    letter-spacing: -1px;
+}
+
+.card-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.calendar-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    background: #00e88713;
+    color: var(--green);
+    border: 1px solid #00e88735;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+/* CONTA */
+
+.account-box {
+    background: #151e18;
+    border: 1px solid #294334;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    transition: .25s;
+}
+
+.account-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.account-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #203529;
+    display: grid;
+    place-items: center;
+}
+
+.account-info strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.account-info p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.account-button {
+    flex-shrink: 0;
+    border: none;
+    border-radius: 8px;
+    background: var(--green);
+    color: #06150d;
+    padding: 12px 15px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.account-button:hover:not(:disabled) {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+}
+
+.account-button:disabled {
+    opacity: .8;
+    cursor: default;
+}
+
+.account-button span {
+    margin-left: 8px;
+}
+
+/* TÍTULOS DOS CAMPOS */
+
+.form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.form-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+}
+
+.second-heading {
+    margin-top: 17px;
+}
+
+/* CAMPOS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.input-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #d5ded8;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    background: var(--input);
+    color: var(--text);
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #00e88712;
+}
+
+.input-group input::placeholder {
+    color: #657168;
+}
+
+.input-group input:disabled,
+.input-group select:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* ESCOLHA DE AGENDAMENTO */
+
+.schedule-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.schedule-options button {
+    width: 100%;
+    min-width: 0;
+    min-height: 55px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--input);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.schedule-options button:hover:not(:disabled),
+.schedule-options button.active {
+    border-color: var(--green);
+    background: #00e88715;
+    color: var(--green);
+}
+
+.schedule-options button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.option-icon {
+    margin-right: 7px;
+    font-size: 15px;
+}
+
+.schedule-content[hidden] {
+    display: none;
+}
+
+.schedule-content {
+    animation: appear .25s ease;
+}
+
+/* BOTÃO CONFIRMAR */
+
+.submit-button {
+    width: 100%;
+    min-height: 51px;
+    border: none;
+    border-radius: 9px;
+    background: var(--green);
+    color: #06150d;
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 10px;
+    padding: 12px;
+    transition: .2s;
+}
+
+.submit-button:hover:not(:disabled) {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+}
+
+.submit-button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.submit-button span {
+    margin-left: 8px;
+}
+
+.form-footer {
+    color: var(--muted);
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 17px;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    color: #657168;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 25px;
+}
+
+/* MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100%;
+    background: #000c;
+    backdrop-filter: blur(7px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+    overflow-y: auto;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    min-width: 0;
+    background: #121713;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 35px 28px;
+    text-align: center;
+    animation: appear .25s ease;
+}
+
+.close-modal {
+    position: absolute;
+    top: 13px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 25px;
+    line-height: 1;
+    padding: 4px;
+}
+
+.modal-logo {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    background: #00e88718;
+    border: 1px solid #00e88740;
+    border-radius: 15px;
+    color: var(--green);
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.modal-logo span {
+    color: white;
+}
+
+.modal h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+.modal > p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* BOTÃO OFICIAL DO GOOGLE */
+
+.google-button {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 49px;
+    margin: 25px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+/* ELEMENTOS INTERNOS DO GOOGLE */
+
+.google-button iframe {
+    display: block;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+}
+
+/* AVISO */
+
+.modal .simulation-warning {
+    font-size: 10px;
+    color: #8d9b91;
+    margin-top: 17px;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 28px 18px;
+    }
+
+    .container {
+        max-width: 620px;
+    }
+
+    .booking-card {
+        padding: 28px;
+    }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 13px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .header {
+        margin-bottom: 22px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .header-label {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+    .booking-card {
+        padding: 22px 17px;
+        border-radius: 14px;
+    }
+
+    .card-heading {
+        margin-bottom: 24px;
+    }
+
+    .card-heading h1 {
+        font-size: 25px;
+    }
+
+    .card-heading p {
+        font-size: 11px;
+        max-width: 250px;
+    }
+
+    .calendar-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 19px;
+    }
+
+    .account-box {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+        margin-bottom: 28px;
+    }
+
+    .account-button {
+        width: 100%;
+        min-height: 43px;
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .form-heading h2 {
+        font-size: 16px;
+    }
+
+    .schedule-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .schedule-options button {
+        min-height: 58px;
+        padding: 9px 5px;
+        font-size: 11px;
+    }
+
+    .option-icon {
+        margin-right: 4px;
+    }
+
+    .modal-overlay {
+        padding: 16px;
+    }
+
+    .modal {
+        max-width: 370px;
+        padding: 32px 22px;
+    }
+
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 400px) {
+
+    body {
+        padding: 16px 10px;
+    }
+
+    .booking-card {
+        padding: 20px 14px;
+    }
+
+    .header {
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .header-label {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .card-heading h1 {
+        font-size: 22px;
+    }
+
+    .card-heading p {
+        font-size: 10px;
+    }
+
+    .calendar-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 17px;
+    }
+
+    .schedule-options {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-options button {
+        min-height: 48px;
+        font-size: 12px;
+    }
+
+    .modal {
+        padding: 30px 17px;
+    }
+
+    .modal h2 {
+        font-size: 19px;
+    }
+
+    .google-button {
+        margin-top: 20px;
+    }
+
+}
+
+/* TELAS MUITO PEQUENAS */
+
+@media (max-width: 320px) {
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-label {
+        text-align: left;
+    }
+
+    .card-heading h1 {
+        font-size: 20px;
+    }
+
+    .account-info strong {
+        font-size: 12px;
+    }
+
+    .modal-overlay {
+        padding: 10px;
+    }
+
+}
